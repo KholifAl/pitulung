@@ -50,6 +50,7 @@ import {
   IconSignPdf,
   IconImageToPdf,
   IconPdfToImage,
+  IconSplitAudio,
   IconChevronDown,
   IconGlobe,
   IconMail,
@@ -64,6 +65,7 @@ import CompressImagePage from './pages/CompressImagePage'
 import SignPdfPage from './pages/SignPdfPage'
 import ImageToPdfPage from './pages/ImageToPdfPage'
 import PdfToImagePage from './pages/PdfToImagePage'
+import SplitAudioPage from './pages/SplitAudioPage'
 import LegalPage, { LEGAL_PAGES_META, getLegalPagesMeta, AboutPage } from './pages/LegalPage'
 import { LanguageContext } from './i18n/LanguageContext'
 import './App.css'
@@ -134,7 +136,7 @@ const UI_LANGUAGE_OPTIONS = [
 
 function getProtectedContactEmail() {
   // Dirakit secara dinamis di memori agar aman dari bot scraper HTML statis
-  const userPart = ['kvgame', '99'].join('')
+  const userPart = ['kholif', '.alham'].join('')
   const domainPart = ['gmail', 'com'].join('.')
   return `${userPart}@${domainPart}`
 }
@@ -197,6 +199,13 @@ const NAV_TOOL_ROUTES_BY_LANG = {
       badge: 'PDF',
       icon: IconPdfToImage,
     },
+    {
+      path: '/split-audio',
+      label: 'Pisah Audio',
+      shortDesc: 'Potong MP3 & audio per durasi di browser',
+      badge: 'AUDIO',
+      icon: IconSplitAudio,
+    },
   ],
   en: [
     {
@@ -255,6 +264,13 @@ const NAV_TOOL_ROUTES_BY_LANG = {
       badge: 'PDF',
       icon: IconPdfToImage,
     },
+    {
+      path: '/split-audio',
+      label: 'Split Audio',
+      shortDesc: 'Cut MP3 & audio by duration in browser',
+      badge: 'AUDIO',
+      icon: IconSplitAudio,
+    },
   ],
 }
 
@@ -268,7 +284,21 @@ function CleanDropdown({
   ariaLabel,
 }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [openUp, setOpenUp] = useState(false)
   const dropdownRef = useRef(null)
+
+  const updateMenuDirection = () => {
+    const el = dropdownRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const modalBox = el.closest('.clean-modal-box')
+    const bounds = modalBox
+      ? modalBox.getBoundingClientRect()
+      : { top: 0, bottom: window.innerHeight }
+    const spaceBelow = bounds.bottom - rect.bottom - 12
+    const spaceAbove = rect.top - bounds.top - 12
+    setOpenUp(spaceBelow < 216 && spaceAbove > spaceBelow)
+  }
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -286,15 +316,24 @@ function CleanDropdown({
     }
   }, [isOpen])
 
+  const toggleOpen = () => {
+    setIsOpen((prev) => {
+      const next = !prev
+      if (next) updateMenuDirection()
+      return next
+    })
+  }
+
   const handleKeyDown = (e) => {
     if (e.key === 'Escape') {
       setIsOpen(false)
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
-      setIsOpen((prev) => !prev)
+      toggleOpen()
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
       if (!isOpen) {
+        updateMenuDirection()
         setIsOpen(true)
         return
       }
@@ -321,7 +360,7 @@ function CleanDropdown({
   return (
     <div
       ref={dropdownRef}
-      className={`clean-dropdown-container size-${size} ${isOpen ? 'is-open' : ''}`}
+      className={`clean-dropdown-container size-${size} ${isOpen ? 'is-open' : ''} ${openUp ? 'is-open-up' : ''}`}
       onKeyDown={handleKeyDown}
     >
       <button
@@ -330,7 +369,7 @@ function CleanDropdown({
         className="clean-dropdown-trigger"
         onClick={(e) => {
           e.preventDefault()
-          setIsOpen((prev) => !prev)
+          toggleOpen()
         }}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -1599,6 +1638,25 @@ function TinulungAppShell() {
                   : 'Simpan seluruh halaman PDF atau rentang pilihan menjadi gambar PNG maupun JPG tajam.'}
               </p>
             </button>
+
+            <button
+              type="button"
+              className="quick-feature-card"
+              onClick={() => navigate('/split-audio')}
+            >
+              <div className="qf-top">
+                <span className="qf-number">{isEn ? 'SPLIT AUDIO' : 'PISAH AUDIO'}</span>
+                <span className="qf-arrow">
+                  <IconArrowUpRight size={14} />
+                </span>
+              </div>
+              <h3>{isEn ? 'Split Audio by Duration' : 'Pisah Audio per Durasi'}</h3>
+              <p>
+                {isEn
+                  ? 'Upload MP3, WAV, or M4A, inspect the spectrum, and split into equal parts.'
+                  : 'Unggah MP3, WAV, atau M4A, lihat spektrumnya, lalu potong jadi beberapa bagian.'}
+              </p>
+            </button>
           </div>
         </div>
 
@@ -1738,6 +1796,7 @@ function TinulungAppShell() {
             <Route path="/sign-pdf" element={<SignPdfPage />} />
             <Route path="/image-to-pdf" element={<ImageToPdfPage />} />
             <Route path="/pdf-to-image" element={<PdfToImagePage />} />
+            <Route path="/split-audio" element={<SplitAudioPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/tentang" element={<AboutPage />} />
             {LEGAL_PAGES_META.map((page) => (

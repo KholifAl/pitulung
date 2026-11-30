@@ -26,12 +26,11 @@ export const AI_PROVIDERS = [
     keyHint: 'AIza...',
     models: [
       { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', note: 'Cepat & hemat (disarankan)' },
-      { id: 'gemini-4-argon', label: 'Gemini 4 Argon', note: 'Flagship terbaru, penalaran tinggi' },
-      { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', note: 'Paling cepat & super hemat' },
+      { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (paling hemat)', note: 'Paling hemat & ringan' },
+      { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', note: 'Cepat, andal & multimodal' },
+      { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon', note: 'Flagship terbaru, penalaran tinggi' },
+      { id: 'gemini-4-neon', label: 'Gemini 4 Neon', note: 'Analisis & struktur kompleks' },
       { id: 'gemini-flash-latest', label: 'Gemini Flash (Terbaru Otomatis)', note: 'Selalu versi Flash terbaru' },
-      { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro', note: 'Analisis dokumen mendalam' },
-      { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', note: 'Generasi 2.5 stabil' },
-      { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', note: 'Penalaran generasi 2.5' },
     ],
   },
   {
@@ -41,12 +40,10 @@ export const AI_PROVIDERS = [
     needsKey: true,
     keyHint: 'sk-...',
     models: [
-      { id: 'gpt-6-luna', label: 'GPT-6 Luna', note: 'Cepat & hemat (disarankan)' },
-      { id: 'gpt-6.1-sol', label: 'GPT-6.1 Sol', note: 'Seimbang & serbaguna' },
-      { id: 'gpt-6-astra', label: 'GPT-6 Astra', note: 'Flagship paling pintar' },
-      { id: 'gpt-5.4-mini', label: 'GPT-5.4 Mini', note: 'Ringan & responsif' },
-      { id: 'gpt-5', label: 'GPT-5', note: 'Standar generasi 5' },
-      { id: 'gpt-4.1-mini', label: 'GPT-4.1 Mini', note: 'Ekonomis generasi 4.1' },
+      { id: 'gpt-6-luna', label: 'GPT-6 Luna (paling hemat)', note: 'Paling hemat & cepat (disarankan)' },
+      { id: 'gpt-6.1-terra', label: 'GPT-6.1 Terra', note: 'Cepat & presisi dokumen' },
+      { id: 'gpt-6.2-sol', label: 'GPT-6.2 Sol', note: 'Seimbang & serbaguna' },
+      { id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra', note: 'Flagship paling pintar' },
     ],
   },
   {
@@ -56,21 +53,30 @@ export const AI_PROVIDERS = [
     needsKey: true,
     keyHint: 'sk-ant-...',
     models: [
-      { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', note: 'Cepat & hemat (disarankan)' },
+      { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (paling hemat)', note: 'Paling hemat & cepat (disarankan)' },
       { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5', note: 'Seimbang & pintar' },
       { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', note: 'Penalaran mendalam' },
-      { id: 'claude-fable-5-1', label: 'Claude Fable 5.1', note: 'Flagship analisis kompleks' },
-      { id: 'claude-sonnet-4-5', label: 'Claude Sonnet 4.5', note: 'Generasi 4.5 stabil' },
-      { id: 'claude-haiku-4-5', label: 'Claude Haiku 4.5', note: 'Ringan generasi 4.5' },
+      { id: 'claude-fable-5-2', label: 'Claude Fable 5.2', note: 'Flagship analisis kompleks' },
     ],
   },
 ]
 
 const RETIRED_MODELS = new Set([
+  'gemini-3.1-pro-preview',
+  'gemini-2.5-flash',
+  'gemini-2.5-pro',
   'gemini-2.0-flash',
   'gemini-1.5-flash',
+  'gpt-6.1-sol',
+  'gpt-6-astra',
+  'gpt-5.4-mini',
+  'gpt-5',
+  'gpt-4.1-mini',
   'gpt-4o-mini',
   'gpt-4o',
+  'claude-fable-5-1',
+  'claude-sonnet-4-5',
+  'claude-haiku-4-5',
   'claude-sonnet-4-20250514',
 ])
 
