@@ -1285,6 +1285,8 @@
   border-radius: 22px;
   padding: 20px 22px;
   text-align: left;
+  text-decoration: none;
+  color: inherit;
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
@@ -3802,6 +3804,7 @@
   border-radius: 12px;
   background: transparent;
   color: var(--text-main);
+  text-decoration: none;
   cursor: pointer;
   text-align: left;
   transition: background 0.15s ease, transform 0.12s ease;

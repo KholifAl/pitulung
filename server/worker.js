@@ -11,6 +11,7 @@ import {
 } from './aiProxy.js'
 import { extractTextFromPdfBuffer } from './docParser.js'
 import { parseWebpageHtml } from './webExtractor.js'
+import { injectRouteSeoMeta } from '../src/seo/routeMeta.js'
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -256,9 +257,21 @@ export default {
     }
 
     if (env?.ASSETS) {
-      const assetRes = await env.ASSETS.fetch(request)
+      let assetRes = await env.ASSETS.fetch(request)
       if (assetRes.status === 404 && !pathname.startsWith('/api/')) {
-        return env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request))
+        assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request))
+      }
+      const contentType = assetRes.headers.get('content-type') || ''
+      if (contentType.includes('text/html') && !pathname.startsWith('/api/')) {
+        const rawHtml = await assetRes.text()
+        const updatedHtml = injectRouteSeoMeta(rawHtml, pathname)
+        const headers = new Headers(assetRes.headers)
+        headers.delete('content-length')
+        return new Response(updatedHtml, {
+          status: assetRes.status,
+          statusText: assetRes.statusText,
+          headers,
+        })
       }
       return assetRes
     }

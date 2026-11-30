@@ -68,6 +68,7 @@ import PdfToImagePage from './pages/PdfToImagePage'
 import SplitAudioPage from './pages/SplitAudioPage'
 import LegalPage, { LEGAL_PAGES_META, getLegalPagesMeta, AboutPage } from './pages/LegalPage'
 import { LanguageContext } from './i18n/LanguageContext'
+import { getRouteSeoMeta } from './seo/routeMeta'
 import './App.css'
 
 function formatUiText(text = '') {
@@ -418,6 +419,26 @@ function CleanDropdown({
 function TinulungAppShell() {
   const navigate = useNavigate()
   const location = useLocation()
+
+  useEffect(() => {
+    const seo = getRouteSeoMeta(location.pathname)
+    document.title = seo.title
+
+    const setMeta = (selector, attr, value) => {
+      const el = document.querySelector(selector)
+      if (el) el.setAttribute(attr, value)
+    }
+
+    setMeta('meta[name="description"]', 'content', seo.description)
+    setMeta('meta[name="keywords"]', 'content', seo.keywords)
+    setMeta('meta[name="robots"]', 'content', seo.robots)
+    setMeta('link[rel="canonical"]', 'href', seo.canonicalUrl)
+    setMeta('meta[property="og:url"]', 'content', seo.canonicalUrl)
+    setMeta('meta[property="og:title"]', 'content', seo.title)
+    setMeta('meta[property="og:description"]', 'content', seo.description)
+    setMeta('meta[name="twitter:title"]', 'content', seo.title)
+    setMeta('meta[name="twitter:description"]', 'content', seo.description)
+  }, [location.pathname])
 
   const [activeToolId, setActiveToolId] = useState('dokumen')
   const [inputValue, setInputValue] = useState('')
@@ -1506,10 +1527,9 @@ function TinulungAppShell() {
               </p>
             </button>
 
-            <button
-              type="button"
+            <Link
+              to="/merge-pdf"
               className="quick-feature-card"
-              onClick={() => navigate('/merge-pdf')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'MERGE PDF' : 'GABUNG PDF'}</span>
@@ -1523,12 +1543,11 @@ function TinulungAppShell() {
                   ? 'Arrange multiple PDF files in order and combine them into one document right in your browser.'
                   : 'Susun urutan beberapa berkas PDF dan satukan jadi satu dokumen rapi langsung di browser.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/split-pdf"
               className="quick-feature-card"
-              onClick={() => navigate('/split-pdf')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'SPLIT PDF' : 'PISAH PDF'}</span>
@@ -1542,12 +1561,11 @@ function TinulungAppShell() {
                   ? 'Extract specific page ranges or split every page into separate PDF files.'
                   : 'Ambil rentang halaman tertentu atau pecah setiap halaman menjadi file PDF terpisah.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/compress-pdf"
               className="quick-feature-card"
-              onClick={() => navigate('/compress-pdf')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'COMPRESS PDF' : 'KOMPRES PDF'}</span>
@@ -1561,12 +1579,11 @@ function TinulungAppShell() {
                   ? 'Select PDF files and adjust compression level to shrink file size in your browser.'
                   : 'Pilih berkas PDF lalu atur tingkat kompresi untuk memangkas ukuran file di browser.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/compress-image"
               className="quick-feature-card"
-              onClick={() => navigate('/compress-image')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'COMPRESS IMAGE' : 'KOMPRES GAMBAR'}</span>
@@ -1580,12 +1597,11 @@ function TinulungAppShell() {
                   ? 'Compress JPG, PNG, or WEBP images with quick size targets in your browser.'
                   : 'Kompres gambar JPG, PNG, atau WEBP dengan pilihan target ukuran di browser.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/sign-pdf"
               className="quick-feature-card"
-              onClick={() => navigate('/sign-pdf')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'SIGN PDF' : 'TANDA TANGANI PDF'}</span>
@@ -1599,12 +1615,11 @@ function TinulungAppShell() {
                   ? 'Draw a signature or upload a signature image and apply to all pages or any page interval.'
                   : 'Gambar tanda tangan langsung atau unggah file tanda tangan ke semua halaman maupun interval halaman.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/image-to-pdf"
               className="quick-feature-card"
-              onClick={() => navigate('/image-to-pdf')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'IMAGE TO PDF' : 'GAMBAR KE PDF'}</span>
@@ -1618,12 +1633,11 @@ function TinulungAppShell() {
                   ? 'Arrange JPG, PNG, or WEBP photos and combine them into a clean PDF document.'
                   : 'Susun urutan foto JPG, PNG, atau WEBP dan ubah menjadi satu dokumen PDF rapi.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/pdf-to-image"
               className="quick-feature-card"
-              onClick={() => navigate('/pdf-to-image')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'PDF TO IMAGE' : 'PDF KE GAMBAR'}</span>
@@ -1637,12 +1651,11 @@ function TinulungAppShell() {
                   ? 'Export all PDF pages or custom page ranges into sharp PNG or JPG images.'
                   : 'Simpan seluruh halaman PDF atau rentang pilihan menjadi gambar PNG maupun JPG tajam.'}
               </p>
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              to="/split-audio"
               className="quick-feature-card"
-              onClick={() => navigate('/split-audio')}
             >
               <div className="qf-top">
                 <span className="qf-number">{isEn ? 'SPLIT AUDIO' : 'PISAH AUDIO'}</span>
@@ -1656,7 +1669,7 @@ function TinulungAppShell() {
                   ? 'Upload MP3, WAV, or M4A, inspect the spectrum, and split into equal parts.'
                   : 'Unggah MP3, WAV, atau M4A, lihat spektrumnya, lalu potong jadi beberapa bagian.'}
               </p>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -1740,15 +1753,12 @@ function TinulungAppShell() {
                         const IconComp = item.icon
                         const isActive = location.pathname === item.path
                         return (
-                          <button
+                          <Link
                             key={item.path}
-                            type="button"
+                            to={item.path}
                             role="menuitem"
                             className={`nav-tool-menu-item ${isActive ? 'is-active' : ''}`}
-                            onClick={() => {
-                              setNavMenuOpen(false)
-                              navigate(item.path)
-                            }}
+                            onClick={() => setNavMenuOpen(false)}
                           >
                             <span className="ntm-icon">
                               <IconComp size={15} />
@@ -1758,7 +1768,7 @@ function TinulungAppShell() {
                                 <strong>{item.label}</strong>
                               </span>
                             </span>
-                          </button>
+                          </Link>
                         )
                       })}
                     </div>
