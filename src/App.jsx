@@ -137,8 +137,8 @@ const UI_LANGUAGE_OPTIONS = [
 
 function getProtectedContactEmail() {
   // Dirakit secara dinamis di memori agar aman dari bot scraper HTML statis
-  const userPart = ['kholif', '.alham'].join('')
-  const domainPart = ['gmail', 'com'].join('.')
+  const userPart = ['support'].join('')
+  const domainPart = ['tinulung', 'id'].join('.')
   return `${userPart}@${domainPart}`
 }
 
